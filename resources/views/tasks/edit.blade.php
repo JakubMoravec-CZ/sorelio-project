@@ -4,7 +4,7 @@
     </x-slot>
 
     <x-slot name="content">
-        <form method="POST" action="{{ route('tasks.edit', $task->id) }}">
+        <form method="POST" action="{{ route('tasks.update', $task->id) }}">
         @method('PUT')
         <h1 class="page-header text-center">Edit Task</h1>
             @csrf
@@ -34,7 +34,7 @@
             <!-- Task deadline -->
             <div class="form-group">
                 <label for="deadline_at">Task Deadline</label>
-                <input type="date" class="form-control" id="deadline_at" name="deadline_at" value="{{ old('deadline_at', $task->deadline_at) }}" required>
+                <input type="datetime-local" class="form-control" id="deadline_at" name="deadline_at" value="{{ old('deadline_at', $task->deadline_at) }}" required>
             </div>
 
             <!-- Task user -->
@@ -49,7 +49,7 @@
                 </select>
             </div>
 
-            <a href="{{ route('tasks.index') }}" class="btn btn-default">Show Tasks</a>
+            <a href="{{ route('tasks.show', $task->id) }}" class="btn btn-danger">Discard Changes</a>
             <button type="submit" class="btn btn-primary">Update Task</button>
 
             <!-- Display validation errors -->

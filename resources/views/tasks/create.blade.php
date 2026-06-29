@@ -48,7 +48,7 @@
                 </select>
             </div>
 
-            <a href="{{ route('tasks.index') }}" class="btn btn-default">Show Tasks</a>
+            <a href="{{ route('tasks.index') }}" class="btn btn-danger">Discard Changes</a>
             <button type="submit" class="btn btn-primary">Create Task</button>
 
             <!-- Display validation errors -->

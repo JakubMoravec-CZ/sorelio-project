@@ -20,7 +20,7 @@
                 <input type="email" class="form-control" id="email" name="email" value="{{ old('email') }}" required> 
             </div>
 
-            <a href="{{ route('users.index') }}" class="btn btn-default">Show Users</a>
+            <a href="{{ route('users.index') }}" class="btn btn-danger">Discard Changes</a>
             <button type="submit" class="btn btn-primary">Create User</button>
 
             <!-- Display validation errors -->

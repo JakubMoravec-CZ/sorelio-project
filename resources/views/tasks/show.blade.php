@@ -14,6 +14,7 @@
 
         <div class="text-center">
             <a href="{{ route('tasks.index') }}" class="btn btn-primary">Show Tasks</a>
+            <a href="{{ route('tasks.edit', $task) }}" class="btn btn-warning">Edit Task</a>
             <form action="{{ route('tasks.delete', $task) }}" method="POST" style="display: inline;">
                 @csrf
                 @method('DELETE')

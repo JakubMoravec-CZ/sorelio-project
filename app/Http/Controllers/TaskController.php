@@ -24,35 +24,22 @@ class TaskController extends Controller
 
     public function create()
     {
+        $task = TaskUser::all();
         $users = TaskUser::all();
 
-        return view('tasks.create', compact('users'));
+        return view('tasks.create', compact('task', 'users'));
     }
-
-    /*public function edit(Task $task)
-    {
-        $users = TaskUser::all();
-
-        return view('tasks.edit', compact('task'));
-    } */
-
-    /* public function delete(Task $task)
-    {
-        $task->delete();
-
-        return redirect()->route('tasks.index')->with('success', 'Task deleted successfully!');
-    } */
 
     public function edit(Task $task)
     {
         $users = TaskUser::all();
 
-        return view('tasks.edit', compact('task'));
+        return view('tasks.edit', compact('task', 'users'));
     }
 
     public function update(Request $request, Task $task)
     {
-        // Validate
+        // Validate data
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string|min:10',
@@ -61,7 +48,7 @@ class TaskController extends Controller
             'user_id' => 'required|exists:task_users,id',
         ]);
 
-        // Update
+        // Update the task
         $task->update($validated);
 
         return redirect()->route('tasks.index')->with('success', 'Task updated successfully!');
@@ -76,7 +63,7 @@ class TaskController extends Controller
 
     public function store(Request $request)
     {
-        // Validate and store the new task
+        // Validate data
         $validatedData = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string|min:10',
@@ -85,6 +72,7 @@ class TaskController extends Controller
             'user_id' => 'required|exists:task_users,id',
         ]);
 
+        // create the task
         Task::create($validatedData);
 
         return redirect()->route('tasks.index')->with('success', 'Task created successfully!');

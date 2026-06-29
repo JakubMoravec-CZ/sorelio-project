@@ -37,11 +37,20 @@
                                 <a href="{{ route('users.edit', $user->id) }}">
                                     <span class="glyphicon glyphicon-pencil" style="color: green;"></span>
                                 </a>
-                                <form action="{{ route('users.delete', $user) }}" method="POST" style="display: inline;">
-                                    @csrf
-                                    @method('DELETE')
+                                @if($user->tasks->isEmpty())
+                                    <form action="{{ route('users.delete', $user) }}" method="POST" style="display: inline;">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-danger btn-sm">Delete User</button>
+                                    </form>
+                                @else
+                                    <button type="submit" class="btn btn-danger btn-sm" disabled>User has assigned tasks</button>
+                                @endif
+                                <!-- <form action="{ route('users.delete', $user) }}" method="POST" style="display: inline;">
+                                    csrf
+                                    method('DELETE')
                                     <button type="submit" class="btn btn-danger btn-sm">Delete</button>
-                                </form>
+                                </form> -->
                             </div>
                         </th>
                     </tr>

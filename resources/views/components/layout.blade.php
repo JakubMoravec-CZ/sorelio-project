@@ -24,7 +24,7 @@
                     <a class="navbar-brand" href="{{ route('welcome') }}">Task Manager</a>
                 </div>
                 <ul class="nav navbar-nav">
-                    <li class="active"><a href="{{ route('welcome') }}">Home</a></li>
+                    <li><a href="{{ route('welcome') }}">Home</a></li>
                     <li><a href="{{ route('users.index') }}">Users</a></li>
                     <li><a href="{{ route('tasks.index') }}">Tasks</a></li>
                 </ul>
